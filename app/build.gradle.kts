@@ -1,9 +1,11 @@
 plugins {
     // Apply the application plugin to add support for building a CLI application in Java.
     application
+    id("maven-publish")
 }
 
 version = "1.2.0"
+group = "dev.joguenco.client"
 
 repositories {
     // Use Maven Central for resolving dependencies.
@@ -42,4 +44,20 @@ tasks.named<Test>("test") {
 tasks.jar {
     // Customize the JAR file name
     archiveFileName.set("RoQuiClientSri-$version.jar")
+}
+
+publishing {
+    publications {
+        create<MavenPublication>("mavenJava") {
+            artifactId = "RoQuiClientSri"
+            from(components["java"])
+            pom {
+                name.set("RoQuiClientSri")
+                description.set("Send and Retrieve XML files to SRI Ecuador Application")
+            }
+        }
+    }
+    repositories {
+        mavenLocal()
+    }
 }

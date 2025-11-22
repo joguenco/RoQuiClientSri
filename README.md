@@ -32,6 +32,11 @@ wsdl2java -p autorizacion.ws.sri.gob.ec -d ./webclient -client -impl -ant -exsh 
 ```
 gradle wrapper --gradle-version 8.14.3
 ```
+### Clean, Build and Publish in local maven repository
+```
+gradle clean build publishToMavenLocal
+```
+or you can run separately
 
 ## Build
 ```
@@ -51,6 +56,3 @@ mvn install:install-file -Dfile=.\app\build\libs\RoQuiClientSri-1.2.0.jar -Dgrou
 
 ## Use
 Execute and result file is in temp operating system folder
-
-
-
