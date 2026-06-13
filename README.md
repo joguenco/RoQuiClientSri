@@ -4,7 +4,7 @@ Application for send XML files to SRI Ecuador
 
 ## Software
 * Java 21 (Open JDK)
-* Gradle 8.14.4
+* Gradle 8.14.5
 
 ## SRI Web Service
 ### Developer URL
@@ -30,7 +30,7 @@ wsdl2java -p autorizacion.ws.sri.gob.ec -d ./webclient -client -impl -ant -exsh 
 
 ## Upgrade Gradle
 ```
-gradle wrapper --gradle-version 8.14.4
+gradle wrapper --gradle-version 8.14.5
 ```
 ### Clean, Build and Publish in local maven repository
 ```
