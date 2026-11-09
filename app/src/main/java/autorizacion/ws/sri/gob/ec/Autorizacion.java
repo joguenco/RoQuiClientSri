@@ -1,20 +1,18 @@
 package autorizacion.ws.sri.gob.ec;
 
-import java.util.ArrayList;
-import java.util.List;
 import jakarta.xml.bind.annotation.XmlAccessType;
 import jakarta.xml.bind.annotation.XmlAccessorType;
-import jakarta.xml.bind.annotation.XmlElement;
 import jakarta.xml.bind.annotation.XmlSchemaType;
 import jakarta.xml.bind.annotation.XmlType;
+import java.util.ArrayList;
+import java.util.List;
 import javax.xml.datatype.XMLGregorianCalendar;
 
-
 /**
- * <p>Java class for autorizacion complex type.
- * 
+ * Java class for autorizacion complex type.
+ *
  * <p>The following schema fragment specifies the expected content contained within this class.
- * 
+ *
  * <pre>
  * &lt;complexType name="autorizacion"&gt;
  *   &lt;complexContent&gt;
@@ -41,35 +39,34 @@ import javax.xml.datatype.XMLGregorianCalendar;
  *   &lt;/complexContent&gt;
  * &lt;/complexType&gt;
  * </pre>
- * 
- * 
  */
 @XmlAccessorType(XmlAccessType.FIELD)
-@XmlType(name = "autorizacion", propOrder = {
-    "estado",
-    "numeroAutorizacion",
-    "fechaAutorizacion",
-    "ambiente",
-    "comprobante",
-    "mensajes"
-})
+@XmlType(
+        name = "autorizacion",
+        propOrder = {
+            "estado",
+            "numeroAutorizacion",
+            "fechaAutorizacion",
+            "ambiente",
+            "comprobante",
+            "mensajes"
+        })
 public class Autorizacion {
 
     protected String estado;
     protected String numeroAutorizacion;
+
     @XmlSchemaType(name = "dateTime")
     protected XMLGregorianCalendar fechaAutorizacion;
+
     protected String ambiente;
     protected String comprobante;
     protected Autorizacion.Mensajes mensajes;
 
     /**
      * Gets the value of the estado property.
-     * 
-     * @return
-     *     possible object is
-     *     {@link String }
-     *     
+     *
+     * @return possible object is {@link String }
      */
     public String getEstado() {
         return estado;
@@ -77,11 +74,8 @@ public class Autorizacion {
 
     /**
      * Sets the value of the estado property.
-     * 
-     * @param value
-     *     allowed object is
-     *     {@link String }
-     *     
+     *
+     * @param value allowed object is {@link String }
      */
     public void setEstado(String value) {
         this.estado = value;
@@ -89,11 +83,8 @@ public class Autorizacion {
 
     /**
      * Gets the value of the numeroAutorizacion property.
-     * 
-     * @return
-     *     possible object is
-     *     {@link String }
-     *     
+     *
+     * @return possible object is {@link String }
      */
     public String getNumeroAutorizacion() {
         return numeroAutorizacion;
@@ -101,11 +92,8 @@ public class Autorizacion {
 
     /**
      * Sets the value of the numeroAutorizacion property.
-     * 
-     * @param value
-     *     allowed object is
-     *     {@link String }
-     *     
+     *
+     * @param value allowed object is {@link String }
      */
     public void setNumeroAutorizacion(String value) {
         this.numeroAutorizacion = value;
@@ -113,11 +101,8 @@ public class Autorizacion {
 
     /**
      * Gets the value of the fechaAutorizacion property.
-     * 
-     * @return
-     *     possible object is
-     *     {@link XMLGregorianCalendar }
-     *     
+     *
+     * @return possible object is {@link XMLGregorianCalendar }
      */
     public XMLGregorianCalendar getFechaAutorizacion() {
         return fechaAutorizacion;
@@ -125,11 +110,8 @@ public class Autorizacion {
 
     /**
      * Sets the value of the fechaAutorizacion property.
-     * 
-     * @param value
-     *     allowed object is
-     *     {@link XMLGregorianCalendar }
-     *     
+     *
+     * @param value allowed object is {@link XMLGregorianCalendar }
      */
     public void setFechaAutorizacion(XMLGregorianCalendar value) {
         this.fechaAutorizacion = value;
@@ -137,11 +119,8 @@ public class Autorizacion {
 
     /**
      * Gets the value of the ambiente property.
-     * 
-     * @return
-     *     possible object is
-     *     {@link String }
-     *     
+     *
+     * @return possible object is {@link String }
      */
     public String getAmbiente() {
         return ambiente;
@@ -149,11 +128,8 @@ public class Autorizacion {
 
     /**
      * Sets the value of the ambiente property.
-     * 
-     * @param value
-     *     allowed object is
-     *     {@link String }
-     *     
+     *
+     * @param value allowed object is {@link String }
      */
     public void setAmbiente(String value) {
         this.ambiente = value;
@@ -161,11 +137,8 @@ public class Autorizacion {
 
     /**
      * Gets the value of the comprobante property.
-     * 
-     * @return
-     *     possible object is
-     *     {@link String }
-     *     
+     *
+     * @return possible object is {@link String }
      */
     public String getComprobante() {
         return comprobante;
@@ -173,11 +146,8 @@ public class Autorizacion {
 
     /**
      * Sets the value of the comprobante property.
-     * 
-     * @param value
-     *     allowed object is
-     *     {@link String }
-     *     
+     *
+     * @param value allowed object is {@link String }
      */
     public void setComprobante(String value) {
         this.comprobante = value;
@@ -185,11 +155,8 @@ public class Autorizacion {
 
     /**
      * Gets the value of the mensajes property.
-     * 
-     * @return
-     *     possible object is
-     *     {@link Autorizacion.Mensajes }
-     *     
+     *
+     * @return possible object is {@link Autorizacion.Mensajes }
      */
     public Autorizacion.Mensajes getMensajes() {
         return mensajes;
@@ -197,22 +164,18 @@ public class Autorizacion {
 
     /**
      * Sets the value of the mensajes property.
-     * 
-     * @param value
-     *     allowed object is
-     *     {@link Autorizacion.Mensajes }
-     *     
+     *
+     * @param value allowed object is {@link Autorizacion.Mensajes }
      */
     public void setMensajes(Autorizacion.Mensajes value) {
         this.mensajes = value;
     }
 
-
     /**
-     * <p>Java class for anonymous complex type.
-     * 
+     * Java class for anonymous complex type.
+     *
      * <p>The following schema fragment specifies the expected content contained within this class.
-     * 
+     *
      * <pre>
      * &lt;complexType&gt;
      *   &lt;complexContent&gt;
@@ -224,39 +187,30 @@ public class Autorizacion {
      *   &lt;/complexContent&gt;
      * &lt;/complexType&gt;
      * </pre>
-     * 
-     * 
      */
     @XmlAccessorType(XmlAccessType.FIELD)
-    @XmlType(name = "", propOrder = {
-        "mensaje"
-    })
+    @XmlType(
+            name = "",
+            propOrder = {"mensaje"})
     public static class Mensajes {
 
-//        @XmlElement(namespace = "http://ec.gob.sri.ws.autorizacion")
+        //        @XmlElement(namespace = "http://ec.gob.sri.ws.autorizacion")
         protected List<Mensaje> mensaje;
 
         /**
          * Gets the value of the mensaje property.
-         * 
-         * <p>
-         * This accessor method returns a reference to the live list,
-         * not a snapshot. Therefore any modification you make to the
-         * returned list will be present inside the JAXB object.
+         *
+         * <p>This accessor method returns a reference to the live list, not a snapshot. Therefore
+         * any modification you make to the returned list will be present inside the JAXB object.
          * This is why there is not a <CODE>set</CODE> method for the mensaje property.
-         * 
-         * <p>
-         * For example, to add a new item, do as follows:
+         *
+         * <p>For example, to add a new item, do as follows:
+         *
          * <pre>
          *    getMensaje().add(newItem);
          * </pre>
-         * 
-         * 
-         * <p>
-         * Objects of the following type(s) are allowed in the list
-         * {@link Mensaje }
-         * 
-         * 
+         *
+         * <p>Objects of the following type(s) are allowed in the list {@link Mensaje }
          */
         public List<Mensaje> getMensaje() {
             if (mensaje == null) {

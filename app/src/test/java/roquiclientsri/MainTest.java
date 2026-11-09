@@ -3,14 +3,25 @@
  */
 package roquiclientsri;
 
-import dev.joguenco.Main;
-import org.junit.jupiter.api.Test;
-
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 
-class MainTest {
-    @Test void appHasAGreeting() {
+import dev.joguenco.Main;
+import java.io.File;
+import java.io.IOException;
+import org.junit.jupiter.api.Test;
 
-        assertNotNull(new Main().getGreeting(), "app should have a greeting");
+class MainTest {
+    @Test
+    void sendAndCheck() throws IOException {
+
+        ClassLoader classLoader = Main.class.getClassLoader();
+
+        // Example XML file located in src/main/resources
+        var xml = "0301202301123456789000110010030000000071234567811.xml";
+        var pathXmlFile = classLoader.getResource(xml).getPath();
+        var fileXml = new File(pathXmlFile);
+
+        assertNotNull(new Main().send(fileXml), "DEVUELTA");
+        assertNotNull(new Main().check(fileXml), "NO AUTORIZADO");
     }
 }

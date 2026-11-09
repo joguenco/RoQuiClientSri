@@ -13,7 +13,8 @@ public class AutorizacionEstado {
         this.estadoAutorizacion = estadoAutorizacion;
     }
 
-    public AutorizacionEstado(Autorizacion autorizacion, Estado estadoAutorizacion, String mensaje) {
+    public AutorizacionEstado(
+            Autorizacion autorizacion, Estado estadoAutorizacion, String mensaje) {
         this.autorizacion = autorizacion;
         this.estadoAutorizacion = estadoAutorizacion;
         this.mensaje = mensaje;

@@ -1,13 +1,12 @@
 package dev.joguenco.util;
 
-import dev.joguenco.copy.Autorizacion;
 import autorizacion.ws.sri.gob.ec.Mensaje;
 import autorizacion.ws.sri.gob.ec.RespuestaComprobante;
 import com.thoughtworks.xstream.XStream;
+import dev.joguenco.copy.Autorizacion;
 import dev.joguenco.definition.AutorizacionEstado;
 import dev.joguenco.definition.Estado;
 import dev.joguenco.xml.XStreamAutorizacion;
-
 import java.io.*;
 
 public class CheckUtil {
@@ -20,26 +19,31 @@ public class CheckUtil {
         this.fileName = fileName + ".xml";
     }
 
-    public void getAuthorizationResponse(AutorizacionEstado autorizacionEstado, String destinationDirectory) {
+    public void getAuthorizationResponse(
+            AutorizacionEstado autorizacionEstado, String destinationDirectory) {
 
-        byte[] responseXml = getAuthorizationResponseXml(copyAuthorization(autorizacionEstado.getAutorizacion()));
+        byte[] responseXml =
+                getAuthorizationResponseXml(
+                        copyAuthorization(autorizacionEstado.getAutorizacion()));
         if (Estado.AUTORIZADO.equals(autorizacionEstado.getEstadoAutorizacion())) {
             FileLocalUtils.saveFile(responseXml, this.fileName, destinationDirectory);
         } else {
             if (Estado.NO_AUTORIZADO.equals(autorizacionEstado.getEstadoAutorizacion())) {
                 FileLocalUtils.saveFile(responseXml, this.fileName, destinationDirectory);
-                System.out.println("Error al validar el comprobante estado " + autorizacionEstado.getEstadoAutorizacion().getDescripcion() + autorizacionEstado.getMensaje());
+                System.out.println(
+                        "Error al validar el comprobante estado "
+                                + autorizacionEstado.getEstadoAutorizacion().getDescripcion()
+                                + autorizacionEstado.getMensaje());
             }
             if (Estado.PROCESADO.equals(autorizacionEstado.getEstadoAutorizacion())) {
-                System.out.println("Error al validar el comprobante estado : " + autorizacionEstado.getEstadoAutorizacion().getDescripcion());
+                System.out.println(
+                        "Error al validar el comprobante estado : "
+                                + autorizacionEstado.getEstadoAutorizacion().getDescripcion());
             }
         }
     }
 
-    /**
-     * Copy method for remove XMLGregorianCalendar
-     * and convert in String
-     */
+    /** Copy method for remove XMLGregorianCalendar and convert in String */
     private Autorizacion copyAuthorization(autorizacion.ws.sri.gob.ec.Autorizacion autorizacion) {
         Autorizacion copy = new Autorizacion();
 
@@ -74,7 +78,8 @@ public class CheckUtil {
     }
 
     public AutorizacionEstado getAuthorizationStatus() {
-        for (autorizacion.ws.sri.gob.ec.Autorizacion autorizacion : this.response.getAutorizaciones().getAutorizacion()) {
+        for (autorizacion.ws.sri.gob.ec.Autorizacion autorizacion :
+                this.response.getAutorizaciones().getAutorizacion()) {
             Estado status = Estado.getEstadoAutorizacion(autorizacion.getEstado());
             if (Estado.AUTORIZADO.equals(status)) {
                 return new AutorizacionEstado(autorizacion, Estado.AUTORIZADO);
@@ -83,21 +88,27 @@ public class CheckUtil {
                 return new AutorizacionEstado(autorizacion, Estado.AUTORIZADO);
             }
         }
-        autorizacion.ws.sri.gob.ec.Autorizacion autorizacion = (autorizacion.ws.sri.gob.ec.Autorizacion) this.response.getAutorizaciones().getAutorizacion().get(0);
+        autorizacion.ws.sri.gob.ec.Autorizacion autorizacion =
+                (autorizacion.ws.sri.gob.ec.Autorizacion)
+                        this.response.getAutorizaciones().getAutorizacion().get(0);
 
-        return new AutorizacionEstado(autorizacion, Estado.NO_AUTORIZADO, getAuthorizationMessage(autorizacion));
+        return new AutorizacionEstado(
+                autorizacion, Estado.NO_AUTORIZADO, getAuthorizationMessage(autorizacion));
     }
 
-    public static String getAuthorizationMessage(autorizacion.ws.sri.gob.ec.Autorizacion autorizacion) {
+    public static String getAuthorizationMessage(
+            autorizacion.ws.sri.gob.ec.Autorizacion autorizacion) {
         StringBuilder mensaje = new StringBuilder();
         for (Mensaje m : autorizacion.getMensajes().getMensaje()) {
             if (m.getInformacionAdicional() != null) {
-                mensaje.append(String.format("\n%s:%s", new Object[]{m.getMensaje(), m.getInformacionAdicional()}));
+                mensaje.append(
+                        String.format(
+                                "\n%s:%s",
+                                new Object[] {m.getMensaje(), m.getInformacionAdicional()}));
             } else {
-                mensaje.append(String.format("\n%s", new Object[]{m.getMensaje()}));
+                mensaje.append(String.format("\n%s", new Object[] {m.getMensaje()}));
             }
         }
         return mensaje.toString();
     }
 }
-

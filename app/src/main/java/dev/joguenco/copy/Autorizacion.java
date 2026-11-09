@@ -3,10 +3,10 @@ package dev.joguenco.copy;
 import jakarta.xml.bind.annotation.*;
 
 /**
- * <p>Java class for autorizacion complex type.
- * 
+ * Java class for autorizacion complex type.
+ *
  * <p>The following schema fragment specifies the expected content contained within this class.
- * 
+ *
  * <pre>
  * &lt;complexType name="autorizacion"&gt;
  *   &lt;complexContent&gt;
@@ -33,35 +33,34 @@ import jakarta.xml.bind.annotation.*;
  *   &lt;/complexContent&gt;
  * &lt;/complexType&gt;
  * </pre>
- * 
- * 
  */
 @XmlAccessorType(XmlAccessType.FIELD)
-@XmlType(name = "autorizacion", propOrder = {
-    "estado",
-    "numeroAutorizacion",
-    "fechaAutorizacion",
-    "ambiente",
-    "comprobante",
-    "mensajes"
-})
+@XmlType(
+        name = "autorizacion",
+        propOrder = {
+            "estado",
+            "numeroAutorizacion",
+            "fechaAutorizacion",
+            "ambiente",
+            "comprobante",
+            "mensajes"
+        })
 public class Autorizacion {
 
     protected String estado;
     protected String numeroAutorizacion;
+
     @XmlSchemaType(name = "dateTime")
     protected String fechaAutorizacion;
+
     protected String ambiente;
     protected String comprobante;
     protected autorizacion.ws.sri.gob.ec.Autorizacion.Mensajes mensajes;
 
     /**
      * Gets the value of the estado property.
-     * 
-     * @return
-     *     possible object is
-     *     {@link String }
-     *     
+     *
+     * @return possible object is {@link String }
      */
     public String getEstado() {
         return estado;
@@ -69,11 +68,8 @@ public class Autorizacion {
 
     /**
      * Sets the value of the estado property.
-     * 
-     * @param value
-     *     allowed object is
-     *     {@link String }
-     *     
+     *
+     * @param value allowed object is {@link String }
      */
     public void setEstado(String value) {
         this.estado = value;
@@ -81,11 +77,8 @@ public class Autorizacion {
 
     /**
      * Gets the value of the numeroAutorizacion property.
-     * 
-     * @return
-     *     possible object is
-     *     {@link String }
-     *     
+     *
+     * @return possible object is {@link String }
      */
     public String getNumeroAutorizacion() {
         return numeroAutorizacion;
@@ -93,11 +86,8 @@ public class Autorizacion {
 
     /**
      * Sets the value of the numeroAutorizacion property.
-     * 
-     * @param value
-     *     allowed object is
-     *     {@link String }
-     *     
+     *
+     * @param value allowed object is {@link String }
      */
     public void setNumeroAutorizacion(String value) {
         this.numeroAutorizacion = value;
@@ -105,11 +95,8 @@ public class Autorizacion {
 
     /**
      * Gets the value of the fechaAutorizacion property.
-     * 
-     * @return
-     *     possible object is
-     *     {@link String }
-     *     
+     *
+     * @return possible object is {@link String }
      */
     public String getFechaAutorizacion() {
         return fechaAutorizacion;
@@ -117,11 +104,8 @@ public class Autorizacion {
 
     /**
      * Sets the value of the fechaAutorizacion property.
-     * 
-     * @param value
-     *     allowed object is
-     *     {@link String }
-     *     
+     *
+     * @param value allowed object is {@link String }
      */
     public void setFechaAutorizacion(String value) {
         this.fechaAutorizacion = value;
@@ -129,11 +113,8 @@ public class Autorizacion {
 
     /**
      * Gets the value of the ambiente property.
-     * 
-     * @return
-     *     possible object is
-     *     {@link String }
-     *     
+     *
+     * @return possible object is {@link String }
      */
     public String getAmbiente() {
         return ambiente;
@@ -141,11 +122,8 @@ public class Autorizacion {
 
     /**
      * Sets the value of the ambiente property.
-     * 
-     * @param value
-     *     allowed object is
-     *     {@link String }
-     *     
+     *
+     * @param value allowed object is {@link String }
      */
     public void setAmbiente(String value) {
         this.ambiente = value;
@@ -153,11 +131,8 @@ public class Autorizacion {
 
     /**
      * Gets the value of the comprobante property.
-     * 
-     * @return
-     *     possible object is
-     *     {@link String }
-     *     
+     *
+     * @return possible object is {@link String }
      */
     public String getComprobante() {
         return comprobante;
@@ -165,11 +140,8 @@ public class Autorizacion {
 
     /**
      * Sets the value of the comprobante property.
-     * 
-     * @param value
-     *     allowed object is
-     *     {@link String }
-     *     
+     *
+     * @param value allowed object is {@link String }
      */
     public void setComprobante(String value) {
         this.comprobante = value;
@@ -177,11 +149,8 @@ public class Autorizacion {
 
     /**
      * Gets the value of the mensajes property.
-     * 
-     * @return
-     *     possible object is
-     *     {@link autorizacion.ws.sri.gob.ec.Autorizacion.Mensajes }
-     *     
+     *
+     * @return possible object is {@link autorizacion.ws.sri.gob.ec.Autorizacion.Mensajes }
      */
     public autorizacion.ws.sri.gob.ec.Autorizacion.Mensajes getMensajes() {
         return mensajes;
@@ -189,11 +158,8 @@ public class Autorizacion {
 
     /**
      * Sets the value of the mensajes property.
-     * 
-     * @param value
-     *     allowed object is
-     *     {@link autorizacion.ws.sri.gob.ec.Autorizacion.Mensajes }
-     *     
+     *
+     * @param value allowed object is {@link autorizacion.ws.sri.gob.ec.Autorizacion.Mensajes }
      */
     public void setMensajes(autorizacion.ws.sri.gob.ec.Autorizacion.Mensajes value) {
         this.mensajes = value;

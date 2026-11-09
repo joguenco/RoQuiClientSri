@@ -5,14 +5,6 @@ import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.nio.charset.Charset;
-
-import org.apache.commons.io.output.ByteArrayOutputStream;
-import org.w3c.dom.Document;
-import org.w3c.dom.Node;
-import org.apache.commons.io.FileUtils;
-import org.xml.sax.SAXException;
-import recepcion.ws.sri.gob.ec.RespuestaSolicitud;
-
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
 import javax.xml.parsers.ParserConfigurationException;
@@ -22,6 +14,12 @@ import javax.xml.transform.TransformerFactory;
 import javax.xml.transform.dom.DOMSource;
 import javax.xml.transform.stream.StreamResult;
 import javax.xml.xpath.*;
+import org.apache.commons.io.FileUtils;
+import org.apache.commons.io.output.ByteArrayOutputStream;
+import org.w3c.dom.Document;
+import org.w3c.dom.Node;
+import org.xml.sax.SAXException;
+import recepcion.ws.sri.gob.ec.RespuestaSolicitud;
 
 public class FileLocalUtils {
     public static void saveFile(byte[] file, String fileName, String directory) {
@@ -37,13 +35,17 @@ public class FileLocalUtils {
         }
     }
 
-    public static byte[] fileToByte(File file)
-            throws IOException {
+    public static byte[] fileToByte(File file) throws IOException {
         String archivo = FileUtils.readFileToString(file, "UTF-8");
         return archivo.getBytes(Charset.forName("UTF-8"));
     }
 
-    public static void validateResponseSend(RespuestaSolicitud respuestaSolicitudEnvio, byte[] archivoFirmado, String nombreArchivo, String directorioDestino, String directorioRechazado) {
+    public static void validateResponseSend(
+            RespuestaSolicitud respuestaSolicitudEnvio,
+            byte[] archivoFirmado,
+            String nombreArchivo,
+            String directorioDestino,
+            String directorioRechazado) {
         if (respuestaSolicitudEnvio.getEstado().equals("RECIBIDA")) {
             try {
                 saveFile(archivoFirmado, nombreArchivo, directorioDestino);
@@ -53,7 +55,9 @@ public class FileLocalUtils {
         } else if (respuestaSolicitudEnvio.getEstado().equals("DEVUELTA")) {
             byte[] archivoRespuesta = addReasonsRejects(respuestaSolicitudEnvio, archivoFirmado);
             createRejectedDirectories(archivoRespuesta, nombreArchivo, directorioRechazado);
-            System.out.println("Error al enviar el comprobante estado :  Revisar la carpeta de rechazados " + respuestaSolicitudEnvio.getEstado());
+            System.out.println(
+                    "Error al enviar el comprobante estado :  Revisar la carpeta de rechazados "
+                            + respuestaSolicitudEnvio.getEstado());
         }
     }
 
@@ -78,6 +82,7 @@ public class FileLocalUtils {
             System.out.println("Error al mover el archivo al directorio: ");
         }
     }
+
     public static byte[] addReasonsRejects(RespuestaSolicitud respuestaRecepcion, byte[] receipt) {
         try {
             byte[] response = ObjectToXML.convertToXml(respuestaRecepcion);
@@ -85,7 +90,8 @@ public class FileLocalUtils {
             return attachFile(document);
         } catch (Exception ex) {
             System.out.println(ex.getMessage());
-            System.out.println("Se produjo un error al adjuntar los resultados de la respuesta al comprobante enviado");
+            System.out.println(
+                    "Se produjo un error al adjuntar los resultados de la respuesta al comprobante enviado");
         }
         return null;
     }
@@ -101,13 +107,14 @@ public class FileLocalUtils {
             return byteArrayOutputStream.toByteArray();
         } catch (TransformerException ex) {
             System.out.println(ex.getMessage());
-            System.out.println("Se produjo un error al adjuntar los resultados de la respuesta al comprobante enviado");
+            System.out.println(
+                    "Se produjo un error al adjuntar los resultados de la respuesta al comprobante enviado");
         }
         return null;
     }
 
     public static Document mergeFiles(byte[] comprobante, byte[] respuesta) {
-        return merge("*", new byte[][]{comprobante, respuesta});
+        return merge("*", new byte[][] {comprobante, respuesta});
     }
 
     private static Document merge(String exp, byte[]... archivosXML) {
@@ -122,15 +129,20 @@ public class FileLocalUtils {
             Document base = docBuilder.parse(byteArrayInputStream);
             Node results = (Node) expression.evaluate(base, XPathConstants.NODE);
             for (int i = 1; i < archivosXML.length; i++) {
-                ByteArrayInputStream byteArrayInputStreamMerge = new ByteArrayInputStream(archivosXML[i]);
+                ByteArrayInputStream byteArrayInputStreamMerge =
+                        new ByteArrayInputStream(archivosXML[i]);
                 Document merge = docBuilder.parse(byteArrayInputStreamMerge);
                 Node nextResults = (Node) expression.evaluate(merge, XPathConstants.NODE);
                 results.appendChild(base.importNode(nextResults, true));
             }
             return base;
-        } catch (XPathExpressionException | SAXException | IOException | ParserConfigurationException ex) {
+        } catch (XPathExpressionException
+                | SAXException
+                | IOException
+                | ParserConfigurationException ex) {
             System.out.println(ex.getMessage());
-            System.out.println("Se produjo un error al adjuntar los resultados de la respuesta al comprobante enviado");
+            System.out.println(
+                    "Se produjo un error al adjuntar los resultados de la respuesta al comprobante enviado");
         }
         return null;
     }

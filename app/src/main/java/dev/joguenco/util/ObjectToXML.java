@@ -3,7 +3,6 @@ package dev.joguenco.util;
 import jakarta.xml.bind.JAXBContext;
 import jakarta.xml.bind.JAXBException;
 import jakarta.xml.bind.Marshaller;
-
 import java.io.IOException;
 import java.io.StringWriter;
 
@@ -12,7 +11,7 @@ public class ObjectToXML {
     public static byte[] convertToXml(Object comprobante) {
         try {
             StringWriter xmlComprobante = new StringWriter();
-            JAXBContext context = JAXBContext.newInstance(new Class[]{comprobante.getClass()});
+            JAXBContext context = JAXBContext.newInstance(new Class[] {comprobante.getClass()});
             Marshaller marshaller = context.createMarshaller();
             marshaller.setProperty("jaxb.formatted.output", Boolean.valueOf(true));
             marshaller.marshal(comprobante, xmlComprobante);
@@ -27,4 +26,3 @@ public class ObjectToXML {
         }
     }
 }
-

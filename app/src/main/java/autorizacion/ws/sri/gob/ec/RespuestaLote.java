@@ -1,18 +1,16 @@
 package autorizacion.ws.sri.gob.ec;
 
-import java.util.ArrayList;
-import java.util.List;
 import jakarta.xml.bind.annotation.XmlAccessType;
 import jakarta.xml.bind.annotation.XmlAccessorType;
-import jakarta.xml.bind.annotation.XmlElement;
 import jakarta.xml.bind.annotation.XmlType;
-
+import java.util.ArrayList;
+import java.util.List;
 
 /**
- * <p>Java class for respuestaLote complex type.
- * 
+ * Java class for respuestaLote complex type.
+ *
  * <p>The following schema fragment specifies the expected content contained within this class.
- * 
+ *
  * <pre>
  * &lt;complexType name="respuestaLote"&gt;
  *   &lt;complexContent&gt;
@@ -36,15 +34,11 @@ import jakarta.xml.bind.annotation.XmlType;
  *   &lt;/complexContent&gt;
  * &lt;/complexType&gt;
  * </pre>
- * 
- * 
  */
 @XmlAccessorType(XmlAccessType.FIELD)
-@XmlType(name = "respuestaLote", propOrder = {
-    "claveAccesoLoteConsultada",
-    "numeroComprobantesLote",
-    "autorizaciones"
-})
+@XmlType(
+        name = "respuestaLote",
+        propOrder = {"claveAccesoLoteConsultada", "numeroComprobantesLote", "autorizaciones"})
 public class RespuestaLote {
 
     protected String claveAccesoLoteConsultada;
@@ -53,11 +47,8 @@ public class RespuestaLote {
 
     /**
      * Gets the value of the claveAccesoLoteConsultada property.
-     * 
-     * @return
-     *     possible object is
-     *     {@link String }
-     *     
+     *
+     * @return possible object is {@link String }
      */
     public String getClaveAccesoLoteConsultada() {
         return claveAccesoLoteConsultada;
@@ -65,11 +56,8 @@ public class RespuestaLote {
 
     /**
      * Sets the value of the claveAccesoLoteConsultada property.
-     * 
-     * @param value
-     *     allowed object is
-     *     {@link String }
-     *     
+     *
+     * @param value allowed object is {@link String }
      */
     public void setClaveAccesoLoteConsultada(String value) {
         this.claveAccesoLoteConsultada = value;
@@ -77,11 +65,8 @@ public class RespuestaLote {
 
     /**
      * Gets the value of the numeroComprobantesLote property.
-     * 
-     * @return
-     *     possible object is
-     *     {@link String }
-     *     
+     *
+     * @return possible object is {@link String }
      */
     public String getNumeroComprobantesLote() {
         return numeroComprobantesLote;
@@ -89,11 +74,8 @@ public class RespuestaLote {
 
     /**
      * Sets the value of the numeroComprobantesLote property.
-     * 
-     * @param value
-     *     allowed object is
-     *     {@link String }
-     *     
+     *
+     * @param value allowed object is {@link String }
      */
     public void setNumeroComprobantesLote(String value) {
         this.numeroComprobantesLote = value;
@@ -101,11 +83,8 @@ public class RespuestaLote {
 
     /**
      * Gets the value of the autorizaciones property.
-     * 
-     * @return
-     *     possible object is
-     *     {@link RespuestaLote.Autorizaciones }
-     *     
+     *
+     * @return possible object is {@link RespuestaLote.Autorizaciones }
      */
     public RespuestaLote.Autorizaciones getAutorizaciones() {
         return autorizaciones;
@@ -113,22 +92,18 @@ public class RespuestaLote {
 
     /**
      * Sets the value of the autorizaciones property.
-     * 
-     * @param value
-     *     allowed object is
-     *     {@link RespuestaLote.Autorizaciones }
-     *     
+     *
+     * @param value allowed object is {@link RespuestaLote.Autorizaciones }
      */
     public void setAutorizaciones(RespuestaLote.Autorizaciones value) {
         this.autorizaciones = value;
     }
 
-
     /**
-     * <p>Java class for anonymous complex type.
-     * 
+     * Java class for anonymous complex type.
+     *
      * <p>The following schema fragment specifies the expected content contained within this class.
-     * 
+     *
      * <pre>
      * &lt;complexType&gt;
      *   &lt;complexContent&gt;
@@ -140,39 +115,30 @@ public class RespuestaLote {
      *   &lt;/complexContent&gt;
      * &lt;/complexType&gt;
      * </pre>
-     * 
-     * 
      */
     @XmlAccessorType(XmlAccessType.FIELD)
-    @XmlType(name = "", propOrder = {
-        "autorizacion"
-    })
+    @XmlType(
+            name = "",
+            propOrder = {"autorizacion"})
     public static class Autorizaciones {
 
-//        @XmlElement(namespace = "http://ec.gob.sri.ws.autorizacion")
+        //        @XmlElement(namespace = "http://ec.gob.sri.ws.autorizacion")
         protected List<Autorizacion> autorizacion;
 
         /**
          * Gets the value of the autorizacion property.
-         * 
-         * <p>
-         * This accessor method returns a reference to the live list,
-         * not a snapshot. Therefore any modification you make to the
-         * returned list will be present inside the JAXB object.
+         *
+         * <p>This accessor method returns a reference to the live list, not a snapshot. Therefore
+         * any modification you make to the returned list will be present inside the JAXB object.
          * This is why there is not a <CODE>set</CODE> method for the autorizacion property.
-         * 
-         * <p>
-         * For example, to add a new item, do as follows:
+         *
+         * <p>For example, to add a new item, do as follows:
+         *
          * <pre>
          *    getAutorizacion().add(newItem);
          * </pre>
-         * 
-         * 
-         * <p>
-         * Objects of the following type(s) are allowed in the list
-         * {@link Autorizacion }
-         * 
-         * 
+         *
+         * <p>Objects of the following type(s) are allowed in the list {@link Autorizacion }
          */
         public List<Autorizacion> getAutorizacion() {
             if (autorizacion == null) {
@@ -180,6 +146,5 @@ public class RespuestaLote {
             }
             return this.autorizacion;
         }
-
     }
 }

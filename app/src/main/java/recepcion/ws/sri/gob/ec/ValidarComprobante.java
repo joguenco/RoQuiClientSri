@@ -4,12 +4,11 @@ import jakarta.xml.bind.annotation.XmlAccessType;
 import jakarta.xml.bind.annotation.XmlAccessorType;
 import jakarta.xml.bind.annotation.XmlType;
 
-
 /**
- * <p>Java class for validarComprobante complex type.
- * 
+ * Java class for validarComprobante complex type.
+ *
  * <p>The following schema fragment specifies the expected content contained within this class.
- * 
+ *
  * <pre>
  * &lt;complexType name="validarComprobante"&gt;
  *   &lt;complexContent&gt;
@@ -21,23 +20,19 @@ import jakarta.xml.bind.annotation.XmlType;
  *   &lt;/complexContent&gt;
  * &lt;/complexType&gt;
  * </pre>
- * 
- * 
  */
 @XmlAccessorType(XmlAccessType.FIELD)
-@XmlType(name = "validarComprobante", propOrder = {
-    "xml"
-})
+@XmlType(
+        name = "validarComprobante",
+        propOrder = {"xml"})
 public class ValidarComprobante {
 
     protected byte[] xml;
 
     /**
      * Gets the value of the xml property.
-     * 
-     * @return
-     *     possible object is
-     *     byte[]
+     *
+     * @return possible object is byte[]
      */
     public byte[] getXml() {
         return xml;
@@ -45,10 +40,8 @@ public class ValidarComprobante {
 
     /**
      * Sets the value of the xml property.
-     * 
-     * @param value
-     *     allowed object is
-     *     byte[]
+     *
+     * @param value allowed object is byte[]
      */
     public void setXml(byte[] value) {
         this.xml = value;

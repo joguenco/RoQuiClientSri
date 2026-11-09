@@ -5,12 +5,11 @@ import jakarta.xml.bind.annotation.XmlAccessorType;
 import jakarta.xml.bind.annotation.XmlElement;
 import jakarta.xml.bind.annotation.XmlType;
 
-
 /**
- * <p>Java class for autorizacionComprobanteLoteResponse complex type.
- * 
+ * Java class for autorizacionComprobanteLoteResponse complex type.
+ *
  * <p>The following schema fragment specifies the expected content contained within this class.
- * 
+ *
  * <pre>
  * &lt;complexType name="autorizacionComprobanteLoteResponse"&gt;
  *   &lt;complexContent&gt;
@@ -22,13 +21,11 @@ import jakarta.xml.bind.annotation.XmlType;
  *   &lt;/complexContent&gt;
  * &lt;/complexType&gt;
  * </pre>
- * 
- * 
  */
 @XmlAccessorType(XmlAccessType.FIELD)
-@XmlType(name = "autorizacionComprobanteLoteResponse", propOrder = {
-    "respuestaAutorizacionLote"
-})
+@XmlType(
+        name = "autorizacionComprobanteLoteResponse",
+        propOrder = {"respuestaAutorizacionLote"})
 public class AutorizacionComprobanteLoteResponse {
 
     @XmlElement(name = "RespuestaAutorizacionLote")
@@ -36,11 +33,8 @@ public class AutorizacionComprobanteLoteResponse {
 
     /**
      * Gets the value of the respuestaAutorizacionLote property.
-     * 
-     * @return
-     *     possible object is
-     *     {@link RespuestaLote }
-     *     
+     *
+     * @return possible object is {@link RespuestaLote }
      */
     public RespuestaLote getRespuestaAutorizacionLote() {
         return respuestaAutorizacionLote;
@@ -48,11 +42,8 @@ public class AutorizacionComprobanteLoteResponse {
 
     /**
      * Sets the value of the respuestaAutorizacionLote property.
-     * 
-     * @param value
-     *     allowed object is
-     *     {@link RespuestaLote }
-     *     
+     *
+     * @param value allowed object is {@link RespuestaLote }
      */
     public void setRespuestaAutorizacionLote(RespuestaLote value) {
         this.respuestaAutorizacionLote = value;

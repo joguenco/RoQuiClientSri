@@ -5,12 +5,11 @@ import jakarta.xml.bind.annotation.XmlAccessorType;
 import jakarta.xml.bind.annotation.XmlElement;
 import jakarta.xml.bind.annotation.XmlType;
 
-
 /**
- * <p>Java class for validarComprobanteResponse complex type.
- * 
+ * Java class for validarComprobanteResponse complex type.
+ *
  * <p>The following schema fragment specifies the expected content contained within this class.
- * 
+ *
  * <pre>
  * &lt;complexType name="validarComprobanteResponse"&gt;
  *   &lt;complexContent&gt;
@@ -22,13 +21,11 @@ import jakarta.xml.bind.annotation.XmlType;
  *   &lt;/complexContent&gt;
  * &lt;/complexType&gt;
  * </pre>
- * 
- * 
  */
 @XmlAccessorType(XmlAccessType.FIELD)
-@XmlType(name = "validarComprobanteResponse", propOrder = {
-    "respuestaRecepcionComprobante"
-})
+@XmlType(
+        name = "validarComprobanteResponse",
+        propOrder = {"respuestaRecepcionComprobante"})
 public class ValidarComprobanteResponse {
 
     @XmlElement(name = "RespuestaRecepcionComprobante")
@@ -36,11 +33,8 @@ public class ValidarComprobanteResponse {
 
     /**
      * Gets the value of the respuestaRecepcionComprobante property.
-     * 
-     * @return
-     *     possible object is
-     *     {@link RespuestaSolicitud }
-     *     
+     *
+     * @return possible object is {@link RespuestaSolicitud }
      */
     public RespuestaSolicitud getRespuestaRecepcionComprobante() {
         return respuestaRecepcionComprobante;
@@ -48,11 +42,8 @@ public class ValidarComprobanteResponse {
 
     /**
      * Sets the value of the respuestaRecepcionComprobante property.
-     * 
-     * @param value
-     *     allowed object is
-     *     {@link RespuestaSolicitud }
-     *     
+     *
+     * @param value allowed object is {@link RespuestaSolicitud }
      */
     public void setRespuestaRecepcionComprobante(RespuestaSolicitud value) {
         this.respuestaRecepcionComprobante = value;

@@ -5,21 +5,22 @@ import com.thoughtworks.xstream.converters.MarshallingContext;
 import com.thoughtworks.xstream.converters.UnmarshallingContext;
 import com.thoughtworks.xstream.io.HierarchicalStreamReader;
 import com.thoughtworks.xstream.io.HierarchicalStreamWriter;
-
-import javax.xml.datatype.DatatypeConfigurationException;
-import javax.xml.datatype.DatatypeFactory;
-import javax.xml.datatype.XMLGregorianCalendar;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.GregorianCalendar;
+import javax.xml.datatype.DatatypeConfigurationException;
+import javax.xml.datatype.DatatypeFactory;
+import javax.xml.datatype.XMLGregorianCalendar;
 
 public class RespuestaDateConverter implements Converter {
 
-    public static final SimpleDateFormat dateTimeFormat = new SimpleDateFormat("dd/MM/yyyy HH:mm:ss.SSS");
+    public static final SimpleDateFormat dateTimeFormat =
+            new SimpleDateFormat("dd/MM/yyyy HH:mm:ss.SSS");
 
     @Override
-    public void marshal(Object source, HierarchicalStreamWriter writer, MarshallingContext context) {
+    public void marshal(
+            Object source, HierarchicalStreamWriter writer, MarshallingContext context) {
         XMLGregorianCalendar i = (XMLGregorianCalendar) source;
         writer.setValue(dateTimeFormat.format(i.toGregorianCalendar().getTime()));
     }
@@ -33,9 +34,7 @@ public class RespuestaDateConverter implements Converter {
             cal.setTime(date);
 
             XMLGregorianCalendar item;
-            item = DatatypeFactory
-                    .newInstance()
-                    .newXMLGregorianCalendar(cal);
+            item = DatatypeFactory.newInstance().newXMLGregorianCalendar(cal);
 
             return item;
         } catch (ParseException | DatatypeConfigurationException e) {

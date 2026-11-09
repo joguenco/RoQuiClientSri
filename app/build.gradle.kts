@@ -1,10 +1,27 @@
 plugins {
     // Apply the application plugin to add support for building a CLI application in Java.
     application
+    id("com.diffplug.spotless") version "8.11.0"
     id("maven-publish")
 }
 
-version = "1.2.0"
+spotless {
+    java {
+        googleJavaFormat().aosp()
+
+        // Optionally, add other steps
+        formatAnnotations()
+        removeUnusedImports()
+        trimTrailingWhitespace()
+        endWithNewline()
+
+        // Specify target files (e.g., all .java files except those in build directory)
+        target("src/**/*.java")
+        targetExclude("build/**")
+    }
+}
+
+version = "1.3.0"
 group = "dev.joguenco.client"
 
 repositories {
@@ -13,16 +30,11 @@ repositories {
 }
 
 dependencies {
-    implementation("com.sun.xml.ws:jaxws-rt:4.0.3")
+    implementation("com.sun.xml.ws:jaxws-rt:4.0.5")
     implementation("com.thoughtworks.xstream:xstream:1.4.21")
-    // https://mvnrepository.com/artifact/commons-io/commons-io
-    implementation("commons-io:commons-io:2.15.1")
-
+    implementation("commons-io:commons-io:2.22.0")
 
     testImplementation("org.junit.jupiter:junit-jupiter:5.9.1")
-
-    // This dependency is used by the application.
-    implementation("com.google.guava:guava:33.3.1-jre")
 }
 
 java {

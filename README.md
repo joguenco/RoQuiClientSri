@@ -32,6 +32,15 @@ wsdl2java -p autorizacion.ws.sri.gob.ec -d ./webclient -client -impl -ant -exsh 
 ```
 gradle wrapper --gradle-version 8.14.5
 ```
+## Check and format Java Code
+- Check
+```
+gradle spotlessCheck
+```
+- Format
+```
+gradle spotlessApply
+```
 ### Clean, Build and Publish in local maven repository
 ```
 gradle clean build publishToMavenLocal
@@ -46,12 +55,12 @@ gradle build
 ## Publish in local maven repository
 ### GNU/Linux or MacOS
 ```
-mvn install:install-file -Dfile=./app/build/libs/RoQuiClientSri-1.2.0.jar -DgroupId=dev.joguenco.client -DartifactId=RoQuiClientSri -Dversion=1.2.0 -Dpackaging=jar
+mvn install:install-file -Dfile=./app/build/libs/RoQuiClientSri-1.3.0.jar -DgroupId=dev.joguenco.client -DartifactId=RoQuiClientSri -Dversion=1.3.0 -Dpackaging=jar
 ```
 ### Windows
 In CMD terminal, not in PowerShell
 ```
-mvn install:install-file -Dfile=.\app\build\libs\RoQuiClientSri-1.2.0.jar -DgroupId=dev.joguenco.client -DartifactId=RoQuiClientSri -Dversion=1.2.0 -Dpackaging=jar
+mvn install:install-file -Dfile=.\app\build\libs\RoQuiClientSri-1.3.0.jar -DgroupId=dev.joguenco.client -DartifactId=RoQuiClientSri -Dversion=1.3.0 -Dpackaging=jar
 ```
 
 ## Use

@@ -1,13 +1,11 @@
 package recepcion.ws.sri.gob.ec;
 
+import jakarta.xml.bind.annotation.*;
 import java.util.ArrayList;
 import java.util.List;
 
-import jakarta.xml.bind.annotation.*;
-
-
 /**
- * <p>Java class for respuestaSolicitud complex type.
+ * Java class for respuestaSolicitud complex type.
  *
  * <p>The following schema fragment specifies the expected content contained within this class.
  *
@@ -36,10 +34,9 @@ import jakarta.xml.bind.annotation.*;
  */
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlRootElement // Added for return receipts, the generator no set this annotation.
-@XmlType(name = "respuestaSolicitud", propOrder = {
-        "estado",
-        "comprobantes"
-})
+@XmlType(
+        name = "respuestaSolicitud",
+        propOrder = {"estado", "comprobantes"})
 public class RespuestaSolicitud {
 
     protected String estado;
@@ -48,8 +45,7 @@ public class RespuestaSolicitud {
     /**
      * Gets the value of the estado property.
      *
-     * @return possible object is
-     * {@link String }
+     * @return possible object is {@link String }
      */
     public String getEstado() {
         return estado;
@@ -58,8 +54,7 @@ public class RespuestaSolicitud {
     /**
      * Sets the value of the estado property.
      *
-     * @param value allowed object is
-     *              {@link String }
+     * @param value allowed object is {@link String }
      */
     public void setEstado(String value) {
         this.estado = value;
@@ -68,8 +63,7 @@ public class RespuestaSolicitud {
     /**
      * Gets the value of the comprobantes property.
      *
-     * @return possible object is
-     * {@link RespuestaSolicitud.Comprobantes }
+     * @return possible object is {@link RespuestaSolicitud.Comprobantes }
      */
     public RespuestaSolicitud.Comprobantes getComprobantes() {
         return comprobantes;
@@ -78,16 +72,14 @@ public class RespuestaSolicitud {
     /**
      * Sets the value of the comprobantes property.
      *
-     * @param value allowed object is
-     *              {@link RespuestaSolicitud.Comprobantes }
+     * @param value allowed object is {@link RespuestaSolicitud.Comprobantes }
      */
     public void setComprobantes(RespuestaSolicitud.Comprobantes value) {
         this.comprobantes = value;
     }
 
-
     /**
-     * <p>Java class for anonymous complex type.
+     * Java class for anonymous complex type.
      *
      * <p>The following schema fragment specifies the expected content contained within this class.
      *
@@ -104,9 +96,9 @@ public class RespuestaSolicitud {
      * </pre>
      */
     @XmlAccessorType(XmlAccessType.FIELD)
-    @XmlType(name = "", propOrder = {
-            "comprobante"
-    })
+    @XmlType(
+            name = "",
+            propOrder = {"comprobante"})
     public static class Comprobantes {
 
         //      Remove auto generated
@@ -116,22 +108,17 @@ public class RespuestaSolicitud {
         /**
          * Gets the value of the comprobante property.
          *
-         * <p>
-         * This accessor method returns a reference to the live list,
-         * not a snapshot. Therefore any modification you make to the
-         * returned list will be present inside the JAXB object.
+         * <p>This accessor method returns a reference to the live list, not a snapshot. Therefore
+         * any modification you make to the returned list will be present inside the JAXB object.
          * This is why there is not a <CODE>set</CODE> method for the comprobante property.
          *
-         * <p>
-         * For example, to add a new item, do as follows:
+         * <p>For example, to add a new item, do as follows:
+         *
          * <pre>
          *    getComprobante().add(newItem);
          * </pre>
          *
-         *
-         * <p>
-         * Objects of the following type(s) are allowed in the list
-         * {@link Comprobante }
+         * <p>Objects of the following type(s) are allowed in the list {@link Comprobante }
          */
         public List<Comprobante> getComprobante() {
             if (comprobante == null) {
